@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tokens Misplaced</title>
+
+    <style>
+        /* GENERAL PAGE SETTINGS */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: #8299aa;
+            color: #263746;
+            font-family: Georgia, serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* MAIN WEBSITE CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 60px auto;
+            height: 750px;
+            min-height: 0;
+            position: relative;
+            padding: 35px 42px 145px;
+            background-color: #f4eee3;
+            border: 2px solid #526b7c;
+            border-radius: 18px;
+            box-shadow: 0 12px 35px rgba(31, 49, 63, 0.22);
+            overflow: visible;
+        }
+
+        /* HEADER */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 35px;
+            padding-top: 10px;
+            position: static;
+            overflow: visible;
+        }
+
+        .logo img {
+            width: 280px;
+            max-width: 100%;
+            display: block;
+            transform: translate(-25px, -25px);
+            position: absolute;
+            top: -25px;
+            left: -50px;
+            z-index: 5;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        nav a {
+            padding: 10px 16px;
+            background-color: #d9a49a;
+            color: #263746;
+            border: 1px solid #a96f69;
+            border-radius: 8px;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        nav a:hover {
+            background-color: #c9867d;
+            transform: translateY(-2px);
+        }
+
+        /* BIO SECTION */
+
+        .bio {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* PHOTO GALLERY */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: 2fr 1fr 0.8fr;
+            grid-template-rows: 150px 150px;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .photo {
+            overflow: hidden;
+            border: 2px solid #242424;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-large {
+            grid-column: 1;
+            grid-row: 1 / 3;
+        }
+
+        .photo-top {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .photo-bottom {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .photo-side {
+            grid-column: 3;
+            grid-row: 1 / 3;
+        }
+
+        /* SOCIAL MEDIA */
+
+        .socials {
+            text-align: center;
+            margin: 30px 0 100px;
+        }
+
+        .socials h2 {
+            font-size: 23px;
+            margin-bottom: 15px;
+            font-weight: normal;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 18px;
+        }
+
+        .social-links a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links a {
+            padding: 9px 15px;
+            background-color: #dce5e7;
+            border: 1px solid #9aafb8;
+            border-radius: 20px;
+        }
+
+        .social-links a:hover {
+            background-color: #c3d5da;
+        }
+
+        /* BOTTOM CHARACTER ART */
+
+        .characters {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            pointer-events: none;
+        }
+
+        .character-button {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            pointer-events: auto;
+            line-height: 0;
+        }
+
+        .characters img {
+            width: 150px;
+            height: auto;
+            display: block;
+            transition: transform(10px, 15px);
+        }
+
+        .character-button:hover img {
+            transform: rotate(-4deg) scale(1.06);
+        }
+
+        .character-button:focus-visible {
+            outline: 3px dashed #526b7c;
+            outline-offset: 5px;
+            border-radius: 10px;
+        }
+
+        /* MOBILE LAYOUT */
+
+        @media (max-width: 650px) {
+
+            .container {
+                margin: 20px auto;
+                padding: 25px 18px 115px;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .logo img {
+                width: 210px;
+            }
+
+            nav {
+                gap: 9px;
+                font-size: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav a {
+                padding: 9px 12px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 200px 120px 120px;
+            }
+
+            .photo-large {
+                grid-column: 1 / 3;
+                grid-row: 1;
+            }
+
+            .photo-top {
+                grid-column: 1;
+                grid-row: 2;
+            }
+
+            .photo-bottom {
+                grid-column: 2;
+                grid-row: 2;
+            }
+
+            .photo-side {
+                grid-column: 1 / 3;
+                grid-row: 3;
+            }
+
+            .socials {
+                margin-bottom: 130px;
+            }
+
+            .characters img {
+                width: 80px;
+            }
+        }
+
+        /* PENGUIN CHAOS */
+
+        .penguin {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: auto;
+            z-index: 1000;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-drag: none;
+            touch-action: none;
+            pointer-events: auto;
+        }
+
+        .penguin.dragging {
+            cursor: grabbing;
+        }
+
+        .penguin img {
+            display: block;
+            width: 100%;
+            height: auto;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="#" class="logo">
+            <img src="images/logo.png" alt="Tokens Misplaced logo">
+        </a>
+
+        <nav>
+            <a href="#music">Music</a>
+            <a href="#merch">Merch</a>
+            <a href="#shows">Shows</a>
+        </nav>
+
+    </header>
+
+
+    <!-- BAND BIO -->
+
+    <section class="bio">
+
+        <p>
+            Hey, we're <strong>Tokens Misplaced</strong>, a small queer indie
+            project putting music out into the world. This is just a test
+            paragraph, but it will give you a general rundown about who we are!
+            We hope you enjoy!
+            <br><br>
+            <em>If you want to support the band, all you have to do is listen
+            to our music, and tell your friends!</em>
+        </p>
+
+    </section>
+
+
+    <!-- the band photos and teh band -->
+
+    <section class="gallery">
+
+        <div class="photo photo-large">
+            <img src="images/photo1.jpg" alt="Band photo">
+        </div>
+
+        <div class="photo photo-top">
+            <img src="images/photo2.jpg" alt="Band photo">
+        </div>
+
+        <div class="photo photo-bottom">
+            <img src="images/photo3.jpg" alt="Band photo">
+        </div>
+
+        <div class="photo photo-side">
+            <img src="images/photo4.jpg" alt="Band photo">
+        </div>
+
+    </section>
+
+
+    <!-- socials -->
+
+    <section class="socials">
+
+        <h2>Find us on social media!</h2>
+
+        <div class="social-links">
+
+            <a href="https://www.instagram.com/tokensmisplacedband/" target="https://www.instagram.com/tokensmisplacedband/">Instagram</a>
+
+            <a href="https://www.tiktok.com/@tokensmisplacedband" target="https://www.tiktok.com/@tokensmisplacedband">TikTok</a>
+
+            <a href="https://open.spotify.com/artist/7wnMN5av5S2nMtckotZHCc" target="https://open.spotify.com/artist/7wnMN5av5S2nMtckotZHCc">Spotify</a>
+
+            <a href="https://www.youtube.com/@tokensmisplacedband" target="https://www.youtube.com/@tokensmisplacedband">YouTube</a>
+
+        </div>
+
+        <p>@tokensmisplacedband</p>
+
+    </section>
+
+
+    <!-- decor and shi -->
+
+    <div class="characters">
+
+        <button class="character-button" id="tibsButton"
+                type="button" aria-label="Play or stop the unreleased song">
+            <img src="images/tibs-closed.png" alt="Tibs">
+        </button>
+
+        <button class="character-button" id="junoButton"
+                type="button" aria-label="Play or stop the unreleased song">
+            <img src="images/juno-closed.png" alt="Juno">
+        </button>
+
+    </div>
+
+</div>
+
+<!-- UNRELEASED SONG -->
+
+<audio id="unreleasedSong" preload="none"></audio>
+
+<script>
+    const song = document.getElementById("unreleasedSong");
+
+    const characters = [
+        {
+            name: "tibs",
+            button: document.getElementById("tibsButton"),
+            image: document.querySelector("#tibsButton img"),
+            closed: "images/tibs-closed.png",
+            open: "images/tibs-open.png",
+            audio: "audio/tibs-demo.mp3"
+        },
+        {
+            name: "juno",
+            button: document.getElementById("junoButton"),
+            image: document.querySelector("#junoButton img"),
+            closed: "images/juno-closed.png",
+            open: "images/juno-open.png",
+            audio: "audio/juno-demo.mp3"
+        }
+    ];
+
+    let activeCharacter = null;
+    let mouthTimer = null;
+    let mouthIsOpen = false;
+
+    function stopTalking() {
+        if (mouthTimer !== null) {
+            clearInterval(mouthTimer);
+            mouthTimer = null;
+        }
+
+        mouthIsOpen = false;
+
+        characters.forEach(character => {
+            character.image.src = character.closed;
+        });
+    }
+
+    function startTalking(character) {
+        stopTalking();
+
+        mouthTimer = setInterval(() => {
+            mouthIsOpen = !mouthIsOpen;
+
+            character.image.src = mouthIsOpen
+                ? character.open
+                : character.closed;
+
+        }, 800);
+    }
+
+    async function toggleSong(character) {
+
+        // Clicking the currently playing character stops the song
+        if (activeCharacter === character && !song.paused) {
+            song.pause();
+            song.currentTime = 0;
+            activeCharacter = null;
+            stopTalking();
+            return;
+        }
+
+        // Stop the previous song
+        song.pause();
+        song.currentTime = 0;
+        stopTalking();
+
+        // Load the clicked character's song
+        activeCharacter = character;
+        song.src = character.audio;
+        song.load();
+
+        try {
+            await song.play();
+            startTalking(character);
+        } catch (error) {
+            activeCharacter = null;
+            stopTalking();
+            console.error("Couldn't play song:", error);
+        }
+    }
+
+    characters.forEach(character => {
+        character.button.addEventListener("click", () => {
+            toggleSong(character);
+        });
+    });
+
+    song.addEventListener("ended", () => {
+        activeCharacter = null;
+        stopTalking();
+    });
+</script>
+
+<div id="penguin-area">
+    <div class="penguin"><img src="images/penguin-walk1.png" alt="Penguin"></div>
+    <div class="penguin"><img src="images/penguin-walk1.png" alt="Penguin"></div>
+    <div class="penguin"><img src="images/penguin-walk1.png" alt="Penguin"></div>
+</div>
+
+<script>
+const penguins = [...document.querySelectorAll(".penguin")].map((element, i) => {
+    const img = element.querySelector("img");
+
+    const penguin = {
+        element,
+        img,
+        x: 100 + i * 180,
+        y: 0,
+        vx: (Math.random() * 0.8 + 0.7) * (Math.random() < 0.5 ? -1 : 1),
+        vy: 0,
+        direction: 1,
+        dragging: false,
+        thrown: false,
+        lastX: 0,
+        lastY: 0,
+        walkTime: 0,
+        frame: 0,
+        turnTime: Math.random() * 3 + 1
+    };
+
+    element.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+
+        penguin.dragging = true;
+        penguin.thrown = false;
+
+        penguin.lastX = event.clientX;
+        penguin.lastY = event.clientY;
+
+        penguin.vx = 0;
+        penguin.vy = 0;
+
+        img.src = "images/penguin-picked.png";
+        element.classList.add("dragging");
+        element.setPointerCapture(event.pointerId);
+    });
+
+    element.addEventListener("pointermove", (event) => {
+        if (!penguin.dragging) return;
+
+        const dx = event.clientX - penguin.lastX;
+        const dy = event.clientY - penguin.lastY;
+
+        penguin.x = event.clientX - element.offsetWidth / 2;
+        penguin.y = window.innerHeight - event.clientY - element.offsetHeight / 2;
+
+        penguin.vx = dx * 0.8;
+        penguin.vy = -dy * 0.8;
+
+        penguin.lastX = event.clientX;
+        penguin.lastY = event.clientY;
+    });
+
+    element.addEventListener("pointerup", () => {
+        if (!penguin.dragging) return;
+
+        penguin.dragging = false;
+        penguin.thrown = Math.abs(penguin.vx) + Math.abs(penguin.vy) > 2;
+
+        element.classList.remove("dragging");
+
+        if (!penguin.thrown) {
+            penguin.vx = (Math.random() < 0.5 ? -1 : 1) * 1.5;
+            penguin.vy = 0;
+        }
+    });
+
+    return penguin;
+});
+
+function updatePenguins() {
+    const width = window.innerWidth;
+
+    penguins.forEach((p) => {
+        if (p.dragging) {
+            p.element.style.left = p.x + "px";
+            p.element.style.bottom = p.y + "px";
+            return;
+        }
+
+        // Gravity and throwing
+        if (p.thrown || p.y > 0) {
+            p.vy -= 0.45;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            p.vx *= 0.99;
+
+            if (p.y <= 0) {
+                p.y = 0;
+                p.vy = Math.abs(p.vy) * 0.5;
+
+                if (p.vy < 2) {
+                    p.vy = 0;
+                    p.thrown = false;
+                }
+            }
+        } else {
+            // Normal walking
+            p.x += p.vx;
+
+
+
+            p.vx = Math.max(-1.5, Math.min(1.5, p.vx));
+        }
+
+        // Screen edges
+        if (p.x < 0) {
+            p.x = 0;
+            p.vx = Math.abs(p.vx);
+        }
+
+        if (p.x > width - p.element.offsetWidth) {
+            p.x = width - p.element.offsetWidth;
+            p.vx = -Math.abs(p.vx);
+        }
+
+        if (!p.dragging && !p.thrown && p.y === 0) {
+            p.walkTime++;
+
+            if (p.walkTime > 12) {
+                p.frame = 1 - p.frame;
+                p.img.src = p.frame === 0
+                    ? "images/penguin-walk1.png"
+                    : "images/penguin-walk2.png";
+
+                p.walkTime = 0;
+            }
+        } else {
+            p.img.src = "images/penguin-picked.png";
+        }
+
+        p.direction = p.vx >= 0 ? 1 : -1;
+
+        p.element.style.left = p.x + "px";
+        p.element.style.bottom = p.y + "px";
+        p.element.style.transform = `scaleX(${p.direction})`;
+    });
+
+    // Penguin collisions!
+    // TURN AROUND WHEN PENGUINS BUMP INTO EACH OTHER
+    for (let i = 0; i < penguins.length; i++) {
+        for (let j = i + 1; j < penguins.length; j++) {
+            const a = penguins[i];
+            const b = penguins[j];
+
+            if (a.dragging || b.dragging || a.thrown || b.thrown) continue;
+
+            const aWidth = a.element.offsetWidth;
+            const bWidth = b.element.offsetWidth;
+
+            const touching =
+                a.x < b.x + bWidth &&
+                a.x + aWidth > b.x &&
+                Math.abs(a.y - b.y) < 25;
+
+            if (touching) {
+                if (a.x < b.x) {
+                    a.vx = -Math.abs(a.vx);
+                    b.vx = Math.abs(b.vx);
+                } else {
+                a.vx = Math.abs(a.vx);
+                b.vx = -Math.abs(b.vx);
+            }
+        }
+    }
+}
+
+    window.addEventListener("resize", () => {
+    penguins.forEach(p => {
+        const maxX = window.innerWidth - p.element.offsetWidth;
+
+        p.x = Math.max(0, Math.min(p.x, maxX));
+        p.element.style.left = p.x + "px";
+    });
+});
+
+    requestAnimationFrame(updatePenguins);
+}
+
+updatePenguins();
+</script>
+
+</body>
+</html>
